@@ -2,7 +2,14 @@
 
 A C++ command-line tool that helps academic advisors in the ABCU Computer Science department look up courses. It reads the course catalog from a CSV file, prints every course in alphanumeric order, and shows the title and prerequisites of any individual course.
 
-Built for **CS 300: Data Structures and Algorithms — Analysis and Design** (Project Two).
+Built for **CS 300: Data Structures and Algorithms — Analysis and Design** at SNHU.
+
+## Portfolio Contents
+
+| Project | Artifact | Description |
+|---|---|---|
+| Project One | [Runtime and memory analysis](Project_One_Runtime_Analysis.md) ([original .docx](CS300_Project_One.docx)) | Worst-case runtime and memory comparison of a vector, a hash table, and a binary search tree, with a recommendation |
+| Project Two | [ProjectTwo.cpp](ProjectTwo.cpp) | Working C++ program that loads the course data, then sorts and prints the Computer Science course list in alphanumeric order |
 
 ## Features
 
@@ -105,19 +112,31 @@ The sort works on pointers, so the stored data is never reordered. Loading reads
 
 ```
 .
-├── ProjectTwo.cpp                    # Full program, a single source file
+├── ProjectTwo.cpp                    # Project Two: full program, a single source file
 ├── ABCU_Advising_Program_Input.csv   # Sample course data
+├── Project_One_Runtime_Analysis.md   # Project One: runtime and memory analysis
+├── CS300_Project_One.docx            # Project One: original document
 └── README.md
 ```
 
 ## Reflection
 
-**What problem was I solving?** Advisors needed a fast way to see the full course list in order and to check which courses a student must take before enrolling in another.
+### What was the problem you were solving in the projects for this course?
 
-**How did I approach it?** I started from the requirements and wrote pseudocode for three candidate data structures, then analyzed each one's runtime and memory before choosing one. Understanding data structures mattered because the choice determines how expensive every load, lookup, and sort will be.
+The academic advisors in ABCU's Computer Science department needed a tool to help them when they meet with students. They wanted to load the department's course catalog, see every course in alphanumeric order, and look up any course to find its title and prerequisites. Project One was the planning stage, where I designed and analyzed the solution. Project Two was building the working C++ program.
 
-**What roadblocks did I hit?** Real-world input is messy: Windows line endings (`\r`), trailing empty commas, and inconsistent capitalization all broke naive lookups. Trimming and normalizing every field at load time fixed this, and validating prerequisites up front means the rest of the program can trust the data.
+### How did you approach the problem? Consider why data structures are important to understand.
 
-**How has this changed how I design software?** I now evaluate the trade-offs between data structures before I write code, instead of defaulting to whatever is most familiar.
+I started with the requirements and wrote pseudocode for the same features using three data structures: a vector, a hash table, and a binary search tree. Then I worked out the worst-case runtime and memory use of each one, line by line. Data structures matter because the choice decides how expensive every operation will be. A hash table gives fast lookups but has to be sorted before printing. A BST prints in order for free, but an already-sorted file can turn it into a long chain with O(n) lookups. A vector is the simplest and has the least overhead. Because the catalog is small, I chose the vector, and I used merge sort to print the list in order.
 
-**How has it changed how I write programs?** I put more emphasis on maintainability: small single-purpose functions, clear names, in-line comments, and input validation that fails with helpful messages instead of crashing.
+### How did you overcome any roadblocks you encountered while going through the activities or project?
+
+The biggest problems came from the input file. Windows line endings left a hidden `\r` at the end of each line, some lines ended with empty commas, and users could type course numbers in lower case. All of these made lookups fail. I fixed them by trimming and normalizing every field when the file is loaded, and by validating the whole file before storing anything (every line needs a number and a title, course numbers can't repeat, and every prerequisite has to exist). I also read menu input as whole lines, so typing a letter can't break the input loop. Testing each menu option with good and bad input helped me find these problems early.
+
+### How has your work on this project expanded your approach to designing software and developing programs?
+
+I now analyze before I code. Writing pseudocode and comparing the runtime of several designs first meant I knew the trade-offs going in, and the final program followed the plan closely. I also learned to think about worst cases, such as sorted input or hash collisions, instead of only the typical case, and to match the data structure to the actual size and use of the data.
+
+### How has your work on this project evolved the way you write programs that are maintainable, readable, and adaptable?
+
+I split the program into small functions that each do one job, such as `loadCourses`, `findCourse`, `mergeSort`, and `printCourse`, and I gave them clear names and in-line comments. Keeping all storage behind a few functions makes the program adaptable: switching from the vector to a hash table or a BST would mean changing only those functions, not the menu or the printing code. I also validate input and show clear error messages instead of letting the program crash, so it's easier for both users and future developers to work with.
